@@ -29,6 +29,22 @@ class PapanModel extends ChangeNotifier {
   bool get sedangMuat => _sedangMuat;
   String? get pesanError => _pesanError;
 
+  // Kartu yang dibuka di panel kanan (layar lebar). Disimpan kodenya, bukan
+  // objeknya, karena muat() mengganti semua objek ItemBacklog.
+  String? _kodeTerpilih;
+  String? get kodeTerpilih => _kodeTerpilih;
+  ItemBacklog? get terpilih {
+    for (final item in _items) {
+      if (item.kode == _kodeTerpilih) return item;
+    }
+    return null;
+  }
+
+  void pilih(String? kode) {
+    _kodeTerpilih = kode;
+    notifyListeners();
+  }
+
   Future<void> muat() async {
     _sedangMuat = true;
     _pesanError = null;

@@ -172,11 +172,17 @@ class _LayarPapanState extends State<LayarPapan> {
           if (ukuran.maxWidth < lebarDuaPanel) return IsiPapan(papan: papan);
           return Row(
             children: [
-              Expanded(flex: 2, child: IsiPapan(papan: papan)),
+              Expanded(flex: 2, child: IsiPapan(papan: papan, lebar: true)),
               const VerticalDivider(width: 1),
-              const Expanded(
+              Expanded(
                 flex: 3,
-                child: Center(child: Text('Pilih satu kartu')),
+                child: papan.terpilih == null
+                    ? const Center(child: Text('Pilih satu kartu'))
+                    : IsiDetail(
+                        key: ValueKey(papan.kodeTerpilih),
+                        item: papan.terpilih!,
+                        diPanel: true,
+                      ),
               ),
             ],
           );
@@ -192,9 +198,12 @@ class _LayarPapanState extends State<LayarPapan> {
 }
 
 class DaftarKartu extends StatelessWidget {
-  const DaftarKartu({super.key, required this.items});
+  const DaftarKartu({super.key, required this.items, this.lebar = false});
 
   final List<ItemBacklog> items;
+
+  // true di layar lebar: ketukan memilih kartu untuk panel kanan.
+  final bool lebar;
 
   @override
   Widget build(BuildContext context) {
@@ -209,6 +218,10 @@ class DaftarKartu extends StatelessWidget {
           ),
           trailing: Text(item.status),
           onTap: () async {
+            if (lebar) {
+              context.read<PapanModel>().pilih(item.kode);
+              return;
+            }
             final selesai = await Navigator.push<bool>(
               context,
               MaterialPageRoute(builder: (context) => DetailKartu(item: item)),

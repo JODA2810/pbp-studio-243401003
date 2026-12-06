@@ -5,9 +5,10 @@ import 'papan_model.dart';
 
 // Isi layar papan: memuat, error, atau daftar kartu.
 class IsiPapan extends StatelessWidget {
-  const IsiPapan({super.key, required this.papan});
+  const IsiPapan({super.key, required this.papan, this.lebar = false});
 
   final PapanModel papan;
+  final bool lebar;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +26,6 @@ class IsiPapan extends StatelessWidget {
         ),
       );
     }
-    return DaftarKartu(items: papan.items);
+    return DaftarKartu(items: papan.items, lebar: lebar);
   }
 }
