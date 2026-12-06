@@ -227,6 +227,8 @@ class DaftarKartu extends StatelessWidget {
             '${item.kode} · ${item.penanggungJawab ?? 'belum ada penanggung jawab'}',
           ),
           trailing: Text(item.status),
+          selected:
+              lebar && item.kode == context.watch<PapanModel>().kodeTerpilih,
           onTap: () async {
             if (lebar) {
               context.read<PapanModel>().pilih(item.kode);
