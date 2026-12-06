@@ -7,6 +7,9 @@ import 'isi_papan.dart';
 import 'nama_saya.dart';
 import 'papan_model.dart';
 
+// Lebar paling kecil untuk tata letak dua panel (breakpoint expanded).
+const lebarDuaPanel = 840.0;
+
 void main() {
   runApp(
     ChangeNotifierProvider(
@@ -161,7 +164,24 @@ class _LayarPapanState extends State<LayarPapan> {
           ),
         ],
       ),
-      body: IsiPapan(papan: context.watch<PapanModel>()),
+      // Lebar 840 ke atas: daftar di kiri, detail di kanan (breakpoint expanded
+      // Material 3).
+      body: LayoutBuilder(
+        builder: (context, ukuran) {
+          final papan = context.watch<PapanModel>();
+          if (ukuran.maxWidth < lebarDuaPanel) return IsiPapan(papan: papan);
+          return Row(
+            children: [
+              Expanded(flex: 2, child: IsiPapan(papan: papan)),
+              const VerticalDivider(width: 1),
+              const Expanded(
+                flex: 3,
+                child: Center(child: Text('Pilih satu kartu')),
+              ),
+            ],
+          );
+        },
+      ),
       floatingActionButton: FloatingActionButton(
         onPressed: bukaFormTambah,
         tooltip: 'Tambah kartu',
