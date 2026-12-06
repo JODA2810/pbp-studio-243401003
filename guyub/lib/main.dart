@@ -169,6 +169,16 @@ class _LayarPapanState extends State<LayarPapan> {
       body: LayoutBuilder(
         builder: (context, ukuran) {
           final papan = context.watch<PapanModel>();
+          // Lebar 600 sampai 839 (medium): tetap satu kolom, tetapi selebar
+          // paling besar 600 dan di tengah, supaya baris kartu tidak terlalu panjang.
+          if (ukuran.maxWidth >= 600 && ukuran.maxWidth < lebarDuaPanel) {
+            return Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 600),
+                child: IsiPapan(papan: papan),
+              ),
+            );
+          }
           if (ukuran.maxWidth < lebarDuaPanel) return IsiPapan(papan: papan);
           return Row(
             children: [
