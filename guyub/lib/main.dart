@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'api.dart';
 import 'detail_kartu.dart';
 import 'isi_papan.dart';
+import 'kartu_backlog.dart';
 import 'nama_saya.dart';
 import 'papan_model.dart';
 
@@ -14,7 +15,12 @@ void main() {
   runApp(
     ChangeNotifierProvider(
       create: (context) => PapanModel()..muat(),
-      child: const MaterialApp(title: 'Guyub', home: LayarPapan()),
+      child: MaterialApp(
+        title: 'Guyub',
+        // Warna dasar dari Figma Guyub; semua warna lain diturunkan Material 3.
+        theme: ThemeData(colorSchemeSeed: const Color(0xFF2E7D5B)),
+        home: const LayarPapan(),
+      ),
     ),
   );
 }
@@ -221,13 +227,10 @@ class DaftarKartu extends StatelessWidget {
       itemCount: items.length,
       itemBuilder: (context, i) {
         final item = items[i];
-        return ListTile(
-          title: Text(item.judul),
-          subtitle: Text(
-            '${item.kode} · ${item.penanggungJawab ?? 'belum ada penanggung jawab'}',
-          ),
-          trailing: Text(item.status),
-          selected:
+        return KartuBacklog(
+          item: item,
+          // B2: kartu yang sedang dibuka di panel kanan ditandai.
+          terpilih:
               lebar && item.kode == context.watch<PapanModel>().kodeTerpilih,
           onTap: () async {
             if (lebar) {
